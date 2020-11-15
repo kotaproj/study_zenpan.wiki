@@ -19,6 +19,11 @@ handler - handle - presenter.input_text_event
 presenter - input_text_event()
   ->model - install_text()
     
+とりあえずつくった
+
+[src.zip](https://github.com/kotaproj/study_zenpan/files/5542456/src.zip)
+
+
 
 
 モジュールをインストール

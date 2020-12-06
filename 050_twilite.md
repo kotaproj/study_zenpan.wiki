@@ -98,7 +98,10 @@ Daemonにする意味にって何？？？
 
 ### 受信スレッド - readThread
 
-
+- while文ループ
+- line = ser.readline().rstrip()
+  - byte文字列としてストア
+- lineを解析してコマンド処理を行う
 
 
 

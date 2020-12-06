@@ -21,4 +21,5 @@ $ python tw_readwrite.py /dev/ttyUSB0
 ```
 
 参考：
-https://qiita.com/yuuhu04/items/b74200404bbc82278358
+- https://mono-wireless.com/jp/products/TWE-APPS/App_Twelite/python_twelite/index.html
+- https://qiita.com/yuuhu04/items/b74200404bbc82278358

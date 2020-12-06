@@ -55,6 +55,48 @@ D1の状態めも
 
 ```
 
+## monostick - ラズパイのシリアルコードを確認
+
+https://mono-wireless.com/jp/products/TWE-APPS/App_Twelite/python_twelite/index.html
+->
+```
+Python による読み書きスクリプト (Python2.7/3.4 で確認)
+標準入力からの入力をシリアルポートに送信します。
+読み出し用にスレッドを定義しています。
+```
+をベースに行う
+
+### 全般
+
+- pyserialのpipインストール
+- スレッドは、threadingを使っている
+- globalな値
+  - ser : シリアルモジュール
+  - bTerm : 終了フラグ
+
+### 主処理
+
+sys.argvで　/dev/ttyUSB0でわたす
+-> Serial()
+==>115200bpsで渡す
+==>timeout 0.1秒
+
+読み出しスレッド
+readThread()で、DaemonでStart
+
+Daemonにする意味にって何？？？
+
+### メインループ : (while True:)
+
+標準入力(stdin)より1行読み出し、入力を受け付ける
+
+- "q\r\n" : プログラム終了 ->DoTerminate()をコール
+- ":xxxxx\r\n" : シリアル通信で文字列を投げる(/dev/ttyUSB0になげる）
+- Ctrl+C : プログラム終了 ->DoTerminate()をコール
+- 例外時は、エラーメッセージを表示しプログラムを終了
+
+
+### 受信スレッド - readThread
 
 
 

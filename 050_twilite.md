@@ -104,7 +104,14 @@ Daemonにする意味にって何？？？
 - lineを解析してコマンド処理を行う
 
 
+## act情報
 
+### 公式
+
+- 製品チュートリアル
+  - https://mono-wireless.com/jp/products/TWE-NET/MWX_firstact.html
+- act wiki
+  - https://mwx.twelite.info/
 
 
 

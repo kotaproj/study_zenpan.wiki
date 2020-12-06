@@ -23,3 +23,46 @@ $ python tw_readwrite.py /dev/ttyUSB0
 参考：
 - https://mono-wireless.com/jp/products/TWE-APPS/App_Twelite/python_twelite/index.html
 - https://qiita.com/yuuhu04/items/b74200404bbc82278358
+
+## actをつかってmonostickと連動する
+
+### twilitedip側
+
+BRD_APPTWELITEアプリを書き込む。
+MODEピンはノンケアとして、子機動作となるようにする
+
+## monostick側
+
+Parent-MONOSTICKをベースに書き込む。
+このとき、raw-dataがみえるように、
+if(0) -> if(1)に変更する。
+
+
+### コマンドメモ
+
+D1の状態めも
+
+```
+                                 B  A  T  1  D?
+01 FE 81 0B 71 CE 00 00 00 00 00 42 41 54 31 0F 0C E0 03FF 03FF 03FF 03FF 2B
+01 FE 81 0B 71 CE 00 00 00 00 00 42 41 54 31 0E 0C E3 03FF 03FF 03FF 03FF 29
+
+スイッチが押されていない場合、
+ ->0F
+スイッチが押されている場合、
+ ->0E
+
+```
+
+
+
+
+
+
+
+
+
+
+
+
+

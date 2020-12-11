@@ -114,6 +114,22 @@ Daemonにする意味にって何？？？
   - https://mwx.twelite.info/
 
 
+### 動作確認メモ
+
+| ptn  | dev1 | dev2 | dir  | txadrid | result | reason |
+| ---- | ---- | ---- | ---- | ----    | ----   | ---- |
+| ptn0 | 00h  | FEh  | 2->1 | 00h     | ok     | -      |
+| ptn1 | 00h  | FEh  | 2->1 | FFh     | ok     | 全ブロード  |
+| ptn2 | 00h  | FEh  | 2->1 | FEh     | ng     | 子機のみブロードのみ    |
+| ptn3 | FEh  | FEh  | 2->1 | FEh     | ok     |        |
+| ptn4 | 01h  | FEh  | 2->1 | FEh     | ok     |        |
+| ptn5 | 01h  | FEh  | 2->1 | 01h     | ok     |        |
+| ptn6 | 01h  | FEh  | 2->1 | 02h     | ng     | アドレス異なるため       |
+
+
+
+
+
 
 
 

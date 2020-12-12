@@ -114,7 +114,7 @@ Daemonにする意味にって何？？？
   - https://mwx.twelite.info/
 
 
-### 動作確認メモ
+### 通信路確認メモ
 
 | ptn  | dev1 | dev2 | dir  | txadrid | result | reason |
 | ---- | ---- | ---- | ---- | ----    | ----   | ---- |
@@ -125,6 +125,72 @@ Daemonにする意味にって何？？？
 | ptn4 | 01h  | FEh  | 2->1 | FEh     | ok     |        |
 | ptn5 | 01h  | FEh  | 2->1 | 01h     | ok     |        |
 | ptn6 | 01h  | FEh  | 2->1 | 02h     | ng     | アドレス異なるため       |
+
+
+### 温度センサー確認メモ
+
+GY-BM280を使用する
+https://www.amazon.co.jp/KeeYees-BME280%E6%90%AD%E8%BC%89-%E6%B0%97%E5%9C%A7%E3%82%BB%E3%83%B3%E3%82%B5%E3%83%BC%E3%83%A2%E3%82%B8%E3%83%A5%E3%83%BC%E3%83%AB-Arduino%E5%AF%BE%E5%BF%9C-Raspberry/dp/B07QXPJ8XP/ref=pd_sbs_60_3/355-9859658-0409365?_encoding=UTF8&pd_rd_i=B07QXPJ8XP&pd_rd_r=7b1758c1-d11c-4149-b406-19a34428a121&pd_rd_w=ZFsGM&pd_rd_wg=jkkdi&pf_rd_p=c295905f-82f9-4d73-8142-c393a4211258&pf_rd_r=PGKHNW5Z3Q65KD55KWJV&psc=1&refRID=PGKHNW5Z3Q65KD55KWJV
+
+| BM280| DIP(n)| DIP(silk)   | DIP(signal) |
+| ---- | ----  | ----        | ----        |
+| VCC  | 28    | VCC         | VCC         |
+| GND  | 1     | GND         | GND         |
+| SCL  | 2     | 14          | I2C Clk     |
+| SDA  | 19    | 15          | I2C Sda     |
+| CSB  | NC    | -           | -           |
+| SDO  | NC    | -           | -           | 
+
+
+#### 温度センサー確認メモ - 受信データ
+
+```
+device変えた
+
+b'RAW PACKET -> :0101810B71CE000000000053425331000000000783100F03E10CF909A3DC'
+b'00'
+D1 :  LOW
+
+0101810B71CE0000000000 53425331 0000 0000 0783 100F 03E1 0CF909A3DC'
+                      |S B S 1 |temp humi|temp humi pres|vcc  a1  |
+                      |fourchar|sht3x    |bme280        |peri     | 
+
+0x0783
+=1923(0x783)(0b011110000011)
+
+
+0x100F
+=4111(0x100F)(0b0001000000001111)
+
+
+0x03E1
+=993(0x3E1)(0b001111100001)
+
+
+---
+けっこうさわった
+
+
+b'RAW PACKET -> :0101810B71CE00000000005342533100000000094A1BB503E20CF909A361'
+b'RAW PACKET -> :0101810B71CE000000000053425331000000000938159D03E20CF909A391'
+b'RAW PACKET -> :0101810B71CE00000000005342533100000000092811AE03E20CF909A394'
+b'RAW PACKET -> :0101810B71CE00000000005342533100000000091C102803E20CF909A327'
+
+
+0101810B71CE0000000000 53425331 0000 0000 094A 1BB5 03E2 0CF9 09A3 61'
+                      |S B S 1 |temp humi|temp humi pres|vcc  a1  |
+                      |fourchar|sht3x    |bme280        |peri     | 
+0x094A / 100
+= 23.780000
+0x1BB5 / 100
+= 70.930000
+0x03E2
+=994(0x3E2)(0b001111100010)
+
+```
+→ちゃんととれている
+
+
 
 
 

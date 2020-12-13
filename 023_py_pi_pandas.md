@@ -46,3 +46,41 @@ Original error was: libf77blas.so.3: cannot open shared object file: No such fil
   115  python study_csv.py 
 ```
 
+# pandasでcsvファイルを追記
+
+- ポイント
+  - to_csv()にて、mode='a'を追加
+  - ファイルが存在する場合は、header=False
+
+
+```
+import pandas as pd
+import os
+from datetime import datetime
+
+ENVTEMP_CSV = "env_temp.csv"
+SENSOR_NAME = "twilite"
+
+def add_envcsv(rdata, sensor_name=SENSOR_NAME, csv_file=ENVTEMP_CSV):
+
+    temp = str(int(rdata[53:(53+4)], 16) / 100)
+    hum = str(int(rdata[57:(57+4)], 16) / 100)
+    pressure = str(int(rdata[61:(61+4)], 16))
+
+    l = [sensor_name, datetime.now(), temp, hum, pressure]
+
+    # header no umu
+    hd_flg = False if os.path.isfile(ENVTEMP_CSV) else True
+    df = pd.DataFrame([l], columns=['date', 'sensor', 'temp', 'hum', 'pressure'])
+
+    df.to_csv(csv_file, index=False, encoding="utf-8", mode='a', header=hd_flg)
+    return
+
+
+if __name__=='__main__':
+
+    line = b'RAW PACKET -> :0101810B717A0000000000534253310000000008C10C2803E40CDC046B33'
+    add_envcsv(line)
+
+```
+

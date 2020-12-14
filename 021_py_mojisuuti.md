@@ -39,3 +39,18 @@ b'0f'
 >>> format(a, '08X')
 '0000007F'
 ```
+
+### int ⇒ bytes
+
+http://ni4muraano.hatenablog.com/entry/2017/02/05/102919
+
+```
+num = 255
+num.to_bytes(2, 'big') # 2バイト、ビッグエンディアン、b'\x00\xff'と出力される
+```
+
+### bytes ⇒ int
+
+```
+int.from_bytes(b'\x00\xff', 'big') # 255と出力される
+```

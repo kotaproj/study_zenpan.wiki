@@ -48,3 +48,29 @@ def main(server="localhost"):
 if __name__ == "__main__":
     main()
 ```
+
+
+## i2cを使う
+
+https://note.com/upyc101/n/n07b92cb2e8e8
+
+### 初期化
+
+```
+from machine import Pin, I2C
+PIN_SCL = 22
+PIN_SDA = 21
+bus = machine.I2C(scl=machine.Pin(PIN_SCL), sda=machine.Pin(PIN_SDA))
+```
+
+### devadr=42, regadr=2に0x10をライト
+
+```
+i2c.writeto_mem(42, 2, b'\x10')
+```
+
+### devadr=0x3A, regadr=8に3byteリード
+
+```
+i2c.readfrom_mem(0x3a, 8, 3) 
+```

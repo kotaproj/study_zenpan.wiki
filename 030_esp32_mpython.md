@@ -74,3 +74,9 @@ i2c.writeto_mem(42, 2, b'\x10')
 ```
 i2c.readfrom_mem(0x3a, 8, 3) 
 ```
+
+## deepsleep関連
+
+- https://qiita.com/taka-murakami/items/0d2b4734b08516135d74
+- https://qiita.com/azusa9/items/65a5c3772c41631b5ca1
+- https://www.programcreek.com/python/example/101397/machine.deepsleep

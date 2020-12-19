@@ -10,6 +10,7 @@ https://qiita.com/ekzemplaro/items/ab90dd630c3ad8e819ab
 
 
 
+```
 
 import ui
 import paho.mqtt.client as mqtt
@@ -501,3 +502,5 @@ vw.add_subview(sv)
 # vw.present("sheet")
 # vw.present("full_screen")
 vw.present("panel")
+
+```

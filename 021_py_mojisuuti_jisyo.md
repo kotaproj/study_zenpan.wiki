@@ -54,3 +54,21 @@ num.to_bytes(2, 'big') # 2バイト、ビッグエンディアン、b'\x00\xff'�
 ```
 int.from_bytes(b'\x00\xff', 'big') # 255と出力される
 ```
+
+## 文字列→辞書への変換
+
+- [python3 文字列を辞書に変換](https://qiita.com/lamplus/items/b5d8872c76757b2c0dd9)
+
+```
+import ast
+
+str = "{'名前':'太郎', '身長':'165', '体重':'60'}"
+dic = ast.literal_eval(str)
+print(dic['名前'])
+print(type(dic))
+
+↓実行結果↓
+太郎
+<class 'dict'>
+```
+

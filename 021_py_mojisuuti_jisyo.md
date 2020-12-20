@@ -57,7 +57,7 @@ int.from_bytes(b'\x00\xff', 'big') # 255と出力される
 
 ## 文字列→辞書への変換
 
-- [python3 文字列を辞書に変換](https://qiita.com/lamplus/items/b5d8872c76757b2c0dd9)
+- [Qiita - python3 文字列を辞書に変換](https://qiita.com/lamplus/items/b5d8872c76757b2c0dd9)
 
 ```
 import ast
@@ -72,3 +72,59 @@ print(type(dic))
 <class 'dict'>
 ```
 
+## バイト列の相互変換
+
+- [Qiita -Python 3 での文字列とバイト列の相互変換と16進数表示](https://qiita.com/masakielastic/items/2a04aee632c62536f82c)
+
+### encode/decode
+
+```
+>>> 'abcd'.encode()
+b'abcd'
+>>> b'abcd'.decode()
+'abcd'
+```
+
+
+### encode/decode - エンコーディング指定
+
+```
+>>> 'abcd'.encode(encoding='utf-8')
+b'abcd'
+>>> b'abcd'.decode(encoding='utf-8')
+'abcd'
+```
+
+### 不正なバイト遭遇した場合にデフォルトはエラー
+
+```
+>>> b'\xff'.decode()
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte
+```
+
+### ↑の不正バイト遭遇に代替文字に置き換える
+
+```
+>>> b'\xff'.decode('utf-8', 'replace')
+'�'
+```
+
+### キーワード引数を指定
+
+```
+>>> b'\xff'.decode(encoding='utf-8', errors='replace')
+'�'
+>>> str(b'\xff', encoding='utf-8', errors='replace')
+'�'
+```
+
+### 文字列とバイト列の変換には bytes および str 関数
+
+```
+>>> bytes('abcd', encoding='utf-8', errors='replace')
+b'abcd'
+>>> str(b'abcd', encoding='utf-8', errors='replace')
+'abcd'
+```

@@ -80,3 +80,16 @@ i2c.readfrom_mem(0x3a, 8, 3)
 - https://qiita.com/taka-murakami/items/0d2b4734b08516135d74
 - https://qiita.com/azusa9/items/65a5c3772c41631b5ca1
 - https://www.programcreek.com/python/example/101397/machine.deepsleep
+
+## wifi
+
+https://note.com/upyc101/n/n0d052c0bf51c
+
+## ntp
+
+https://note.com/upyc101/n/n5fc3352d349f
+
+## micropython組み込み関数, 例外
+
+https://micropython-docs-ja.readthedocs.io/ja/latest/library/builtins.html
+

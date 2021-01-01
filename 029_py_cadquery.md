@@ -37,3 +37,17 @@ r = s.lineTo(3.0, 0).lineTo(3.0, 1.0).spline(sPnts,includeCurrent=True).close()
 result = r.extrude(0.5)
 ```
 ![image](https://user-images.githubusercontent.com/59393206/103438542-3d685900-4c77-11eb-850a-6e4ac3de31ac.png)
+
+## Shellingは、ソリッドオブジェクトを均一な厚さのシェルに
+
+```
+import cadquery as cq
+
+result = (
+     cq.Workplane("front")
+     .box(2, 2, 2)
+     .faces("+Z or -X or +X")
+     .shell(0.1)
+)
+```
+![image](https://user-images.githubusercontent.com/59393206/103438679-9b497080-4c78-11eb-8e81-c14b3c955399.png)

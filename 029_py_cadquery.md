@@ -17,3 +17,23 @@ result = result.extrude(0.25)
 
 ```
 ![image](https://user-images.githubusercontent.com/59393206/103438312-625bcc80-4c75-11eb-83f1-756debd06115.png)
+
+## スプラインを使用したエッジの定義
+
+```
+import cadquery as cq
+
+s = cq.Workplane("XY")
+sPnts = [
+    (2.75, 1.5),
+    (2.5, 1.75),
+    (2.0, 1.5),
+    (1.5, 1.0),
+    (1.0, 1.25),
+    (0.5, 1.0),
+    (0, 1.0)
+]
+r = s.lineTo(3.0, 0).lineTo(3.0, 1.0).spline(sPnts,includeCurrent=True).close()
+result = r.extrude(0.5)
+```
+![image](https://user-images.githubusercontent.com/59393206/103438542-3d685900-4c77-11eb-850a-6e4ac3de31ac.png)

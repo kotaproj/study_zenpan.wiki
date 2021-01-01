@@ -16,3 +16,4 @@ result = result.rect( 0.15, 0.20 )
 result = result.extrude(0.25)
 
 ```
+![image](https://user-images.githubusercontent.com/59393206/103438312-625bcc80-4c75-11eb-83f1-756debd06115.png)

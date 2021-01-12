@@ -128,3 +128,13 @@ b'abcd'
 >>> str(b'abcd', encoding='utf-8', errors='replace')
 'abcd'
 ```
+
+### 文字列プレフィックス指定で、16進数の文字列から変換する
+
+```
+print(int('0o10', 0))
+print(int('0x10', 0))
+# 2
+# 8
+# 16
+```

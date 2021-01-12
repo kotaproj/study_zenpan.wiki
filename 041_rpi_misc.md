@@ -26,3 +26,25 @@ Raspberry Pi起動時にpigpiodを自動で立ち上げたい場合は以下を�
 ```
 sudo systemctl enable pigpiod.service
 ```
+
+## シェルスクリプト経由で低電力を知る
+
+https://qastack.jp/raspberrypi/60593/how-raspbian-detects-under-voltage
+https://www.raspberrypi.org/forums/viewtopic.php?f=63&t=147781&start=50#p972790
+
+```
+/opt/vc/bin/vcgencmd get_throttled
+->
+throttled=0x0
+```
+
+ビットの意味
+```
+0: under-voltage
+1: arm frequency capped
+2: currently throttled 
+16: under-voltage has occurred
+17: arm frequency capped has occurred
+18: throttling has occurred
+```
+

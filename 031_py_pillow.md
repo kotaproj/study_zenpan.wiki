@@ -15,3 +15,39 @@ draw.line([(30, 30), (40, 40)], fill='white', width=2)
 image
 ```
 
+# pillow使い方
+
+## 画像読み込み、処理、保存
+
+https://note.nkmk.me/python-pillow-basic/
+
+```
+from PIL import Image, ImageFilter
+
+im = Image.open('data/src/lenna_square.png')
+```
+
+## 二値化 - 1
+
+```
+gray = img.convert("L")                     # グレイスケールに変換
+gray.point(lambda x: 0 if x < 230 else x)   # 値が230以下は0になる
+```
+
+## 二値化 - 2
+
+https://qiita.com/kikuchiTakuya/items/9c1da0aaaf88f231d2e3
+
+```
+import numpy as np 
+from PIL import Image
+from matplotlib import pylab as plt
+
+img = np.array(Image.open('lena.jpg').convert('L'), 'f')
+
+img = (img > 128) * 255
+
+plt.imshow(img)
+
+plt.show()
+```

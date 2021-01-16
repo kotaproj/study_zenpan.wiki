@@ -17,7 +17,7 @@ image
 
 # pillow使い方
 
-## 画像読み込み、処理、保存
+## 画像読み込み
 
 https://note.nkmk.me/python-pillow-basic/
 
@@ -26,6 +26,15 @@ from PIL import Image, ImageFilter
 
 im = Image.open('data/src/lenna_square.png')
 ```
+
+## 画像保存
+
+https://note.nkmk.me/python-pillow-basic/
+
+```
+new_im.save('data/dst/lenna_square_pillow.jpg', quality=95)
+```
+
 
 ## 二値化 - 1
 

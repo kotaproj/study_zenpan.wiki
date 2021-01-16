@@ -72,6 +72,17 @@ print(type(dic))
 <class 'dict'>
 ```
 
+- [Qiita - No.044【Python】文字列のリスト・辞書への変換：ast.literal_eval()](https://qiita.com/You-Tarin/items/f92f65ab53be51eef819)
+
+```
+>>> import ast
+>>> s = "{'name':'twilite','temp':'7.3','hum':'77.16','pressure':'998'}"
+>>> print(ast.literal_eval(s))
+{'name': 'twilite', 'temp': '7.3', 'hum': '77.16', 'pressure': '998'}
+>>>
+```
+
+
 ## バイト列の相互変換
 
 - [Qiita -Python 3 での文字列とバイト列の相互変換と16進数表示](https://qiita.com/masakielastic/items/2a04aee632c62536f82c)

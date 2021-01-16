@@ -60,3 +60,35 @@ plt.imshow(img)
 
 plt.show()
 ```
+
+## pillow <-> numpy変換
+
+https://white-wheels.hatenadiary.org/entry/20100322/p1
+
+### pillow -> numpy
+
+NumpyのarrayからPILへの変換
+PILのfromarrayメソッドによって、配列の各値を1byte整数型(0〜255)として画像のpixel値に変換することができます。
+
+```
+pilImg = Image.fromarray(numpy.uint8(imgArray))
+```
+
+### numpy -> pillow
+
+```
+import numpy
+import Image
+```
+
+PILからNumpyのarrayへの変換
+numpyで用意されているasarray関数を使うと、PILのImageオブジェクトを配列に変換することができます。
+
+```
+imgArray = numpy.asarray(pilImg)
+```
+さらに配列の値を書き変えられるようにするためには、writeableフラグをTrueにする必要があるようです。
+
+```
+imgArray.flags.writeable = True
+```

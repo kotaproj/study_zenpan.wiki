@@ -94,3 +94,24 @@ https://note.nkmk.me/python-pandas-plot/
 
 
 
+# Series関連
+
+## リストからSeriesを作成
+
+```
+import pandas as pd
+
+sample_list = ['a', 'b', 'c', 'd']
+series = pd.Series(sample_list)
+series
+```
+
+## dfにseriesを追加
+
+```
+df["koko"] = series
+```
+
+
+
+

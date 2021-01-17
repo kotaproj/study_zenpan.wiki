@@ -92,3 +92,34 @@ imgArray = numpy.asarray(pilImg)
 ```
 imgArray.flags.writeable = True
 ```
+
+## 直線、多角形、点
+
+https://note.nkmk.me/python-pillow-imagedraw/
+
+- 直線 : line(xy, fill, width)
+  - xy
+    - ((x1, y1), (x2, y2), (x3, y3)...)のように2点以上の複数の座標を指定する。
+    - 各点を結んだ直線が描画される。
+  - width : 線幅（線の太さ）
+    - widthで線幅を太くした場合、xyで3点以上指定すると接続部が不格好になる。
+- 多角形 : polygon(xy, fill, outline)
+  - xy
+    - ((x1, y1), (x2, y2), (x3, y3)...)のように3点以上の複数の座標を指定する。
+    - 各点と最初と最後の点が結ばれた多角形が描画される。
+- 点 : point(xy, fill)
+  - xy
+    - ((x1, y1), (x2, y2), (x3, y3)...)のように1点以上の複数の座標を指定する。
+    - 各点に1ピクセルの点が描画される。
+
+直線（line()）、多角形（polygon()）、点（point()）の例。点は1ピクセルなので見づらいが右側に描画されている。
+
+```
+im = Image.new('RGB', (500, 250), (128, 128, 128))
+draw = ImageDraw.Draw(im)
+
+draw.line(((30, 200), (130, 100), (80, 50)), fill=(255, 255, 0))
+draw.line(((80, 200), (180, 100), (130, 50)), fill=(255, 255, 0), width=10)
+draw.polygon(((200, 200), (300, 100), (250, 50)), fill=(255, 255, 0), outline=(0, 0, 0))
+draw.point(((350, 200), (450, 100), (400, 50)), fill=(255, 255, 0))
+```

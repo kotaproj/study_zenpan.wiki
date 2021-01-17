@@ -84,3 +84,13 @@ if __name__=='__main__':
 
 ```
 
+
+
+
+## グラフの描画
+
+
+https://note.nkmk.me/python-pandas-plot/
+
+
+

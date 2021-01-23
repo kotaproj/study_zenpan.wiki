@@ -68,9 +68,15 @@ if __name__ == "__main__":
 
 https://serip39.hatenablog.com/entry/2020/07/04/070000
 
+↑を実施して問題なくできた
 
 
 
+# 参考になりそうな記事
 
+https://qiita.com/macha1972/items/4869b71c14d25fa5b8f8
 
+https://qiita.com/Choirin/items/7bd85786c3c7fda7e1b9
+https://qiita.com/saitotak/items/e2006423a40bb89cb653
 
+https://www.ingenious.jp/raspberry-pi/gpio-uart/

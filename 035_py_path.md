@@ -1,3 +1,8 @@
+# まとまっているサイト
+
+[[Python]ファイル/ディレクトリ操作](https://qiita.com/supersaiakujin/items/12451cd2b8315fe7d054)
+
+
 # glob.glob
 
 ```

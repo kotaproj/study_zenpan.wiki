@@ -112,6 +112,30 @@ series
 df["koko"] = series
 ```
 
+## その要素があるか確認する
 
+```
+df_r = pd.read_csv(csv_file)
+df_r
 
+<output>
+	date	episode
+0	2021_0123	10
+1	2021_0123	12
 
+---
+
+10 == df_r["episode"]
+<output>
+0     True
+1    False
+Name: episode, dtype: bool
+
+---
+
+10 in df_r["episode"].values
+
+<output>
+True
+
+```

@@ -31,3 +31,10 @@ l = glob("/tmp/*.csv")
 >>> os.path.basename(path)
 'room_co2.csv'
 ```
+
+# ファイルの有無 - os.path.exists
+
+```
+os.path.exists("./test1/test1.txt")
+# True
+```

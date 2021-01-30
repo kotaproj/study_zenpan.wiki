@@ -6,6 +6,7 @@
 - [READMEの良さそうな書き方・テンプレート](https://karaage.hatenadiary.jp/entry/2018/01/19/073000)
   - [Pythonで最初に知っておきたかったことのまとめ【初心者向け】](https://karaage.hatenadiary.jp/entry/2017/12/27/073000)
 - [readmeのひな形](http://think-simple-enjoy-life.com/599)
+- [Qiita - 素敵なREADMEの書き方](https://qiita.com/koeri3/items/f85a617dcb6efebb2cab)
 
 ### ひな形
 

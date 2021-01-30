@@ -91,5 +91,60 @@ if __name__ == "__main__":
     main()
 ```
 
+## GPIO - 割り込み
+
+```
+import pigpio
+import time
+from icecream import ic
+
+# SWのピン設定
+# REDスイッチ	5(29)
+# GREENスイッチ	6(31)
+# BLUEスイッチ	13(33)
+PIN_SW = 6
+
+def callback_func(gpio, level, tick):
+    ic()
+    ic(gpio, level, tick)
+    return
+
+def main():
+    # 初期化
+    pi = pigpio.pi()
+    pin = PIN_SW
+    pi.set_mode(pin, pigpio.INPUT)
+
+    # callbak関数の登録
+    # =>トリガー - from pigpio.py
+    #    EITHER_EDGE
+    #    FALLING_EDGE
+    #    RISING_EDGE
+    cb = pi.callback(pin, pigpio.EITHER_EDGE, callback_func)
+
+    # スイッチ
+    try:
+        print("")
+        for _ in range(100):
+            time.sleep(0.5)
+    except KeyboardInterrupt:
+        print("stop")
+
+    # 片づけ
+    pi.set_mode(pin, pigpio.INPUT)
+    pi.stop()
+    return
+
+if __name__ == "__main__":
+    main()
+```
+
+# アプリケーション例
+
+- [pigpioのコールバックを使って、超音波距離センサ「HC-SR04」のパルス幅を正確に計測する](https://qiita.com/yoroyasu/items/8fb806199f629aa9d277)
+
+
+
+
 
 

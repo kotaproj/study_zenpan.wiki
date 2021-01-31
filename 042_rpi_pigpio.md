@@ -144,7 +144,50 @@ if __name__ == "__main__":
 - [pigpioのコールバックを使って、超音波距離センサ「HC-SR04」のパルス幅を正確に計測する](https://qiita.com/yoroyasu/items/8fb806199f629aa9d277)
 
 
+## 超音波センサー
 
+```
+# one shot measurement only
+#
+import pigpio
+import time
+
+HC_SR04_trig = 22
+HC_SR04_echo = 27
+
+pi = pigpio.pi()
+pi.set_mode(HC_SR04_trig, pigpio.OUTPUT)
+pi.set_mode(HC_SR04_echo, pigpio.INPUT)
+
+t_rise = 0
+t_fall = 0
+
+
+def cbf(gpio, level, tick):  # call back function for pulse detect _/~~\__
+    global t_rise, t_fall
+
+    if (level == 1):  # right after the rising edge
+        t_rise = tick
+    else:            # right after the falling edge
+        t_fall = tick
+        if (t_fall >= t_rise):  # if wrapped 32bit value,
+            timepassed = t_fall - t_rise
+        else:
+            timepassed = t_fall + (0xffffffff + 1 - t_rise)
+
+        # meter to cm, microseconds to seconds, divide by 2
+        d = 340 * 100 * timepassed / 1000000 / 2
+        print('{"tick":%10d, "time_us": %6d, "distance_cm": %.2f}' % (
+            tick, timepassed, d))
+
+
+cb = pi.callback(HC_SR04_echo, pigpio.EITHER_EDGE, cbf)
+pi.gpio_trigger(HC_SR04_trig, 10, 1)  # Trig (10μs pulse)
+# time.sleep(0.1)  # wait for echo signal for 100msec (enough..., I believe...)
+time.sleep(1.0)  # wait for echo signal for 100msec (enough..., I believe...)
+
+pi.stop()
+```
 
 
 

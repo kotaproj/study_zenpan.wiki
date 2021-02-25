@@ -495,6 +495,8 @@ DICT_PAGE_0 = {
     },
 }
 ```
+```python
+
 
 import ui
 import paho.mqtt.client as mqtt
@@ -612,3 +614,6 @@ vw.add_subview(sv)
 # vw.present("full_screen")
 # vw.present("panel")
 vw.present(hide_title_bar=True)
+
+
+```

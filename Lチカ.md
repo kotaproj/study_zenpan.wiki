@@ -497,7 +497,6 @@ DICT_PAGE_0 = {
 ```
 ```python
 
-
 import ui
 import paho.mqtt.client as mqtt
 
@@ -512,19 +511,20 @@ COLOR_UI_BTN_BG = "#1f1f1f"
 COLOR_UI_BTN_BORDER = "#3f3f3f"
 
 from dp0d import DICT_PAGE_0
-from dp1 import DICT_PAGE_1
-from dp2 import DICT_PAGE_2
-from dp3 import DICT_PAGE_3
+#from dp1 import DICT_PAGE_1
+#from dp2 import DICT_PAGE_2
+#from dp3 import DICT_PAGE_3
 
 REMO_DICT = {}
 for key, val in DICT_PAGE_0.items():
     REMO_DICT[key] = val
-for key, val in DICT_PAGE_1.items():
-    REMO_DICT[key] = val
-for key, val in DICT_PAGE_2.items():
-    REMO_DICT[key] = val
-for key, val in DICT_PAGE_3.items():
-   REMO_DICT[key] = val
+#for key, val in DICT_PAGE_1.items():
+#    REMO_DICT[key] = val
+#for key, val in DICT_PAGE_2.items():
+#    REMO_DICT[key] = val
+#for key, val in DICT_PAGE_3.items():
+#   REMO_DICT[key] = val
+
 
 def publish_msg(topi, msg):
     # print("publish_msg - run", msg)
@@ -533,6 +533,7 @@ def publish_msg(topi, msg):
     client.publish(topi, msg)
     client.disconnect()
     return
+
 
 def cal_point2frame(pnum, page, width, height):
     find = False
@@ -561,13 +562,15 @@ def cal_point2frame(pnum, page, width, height):
 
     return find, ((x*w_unit + pnum*width), y*h_unit, w*w_unit, h*h_unit)
 
+
 # button action
 def OnAction_pim(sender):
     # publish - topic1 , ios:btn_*
-    publish_msg(topic, (TOP_PREFIX + http://sender.name))
+    publish_msg(topic, (TOP_PREFIX + sender.name))
+
 
 vw = ui.View()
-# http://vw.name = "Main"
+# vw.name = "Main"
 vw.background_color = COLOR_UI_BG
 
 w,h = ui.get_screen_size()
@@ -575,7 +578,7 @@ sv = ui.ScrollView()
 sv.width = w
 sv.height = h
 sv.content_size = (MAX_PAGE*w, 1.0*h)
-http://sv.bg_color = COLOR_UI_BG
+sv.bg_color = COLOR_UI_BG
 
 # buttons
 count = 0
@@ -588,7 +591,7 @@ for bname in REMO_DICT:
 
     button = ui.Button()
     button.title = propety["title"]
-    http://button.name = bname
+    button.name = bname
     button.font = ("<System>", 14)
     button.text_color = "white"
     button.background_color = propety["background_color"]
@@ -603,7 +606,7 @@ for bname in REMO_DICT:
             break
     button.border_width = 2
     button.action = OnAction_pim
-        
+
     # add ui
     sv.add_subview(button)
     # vw.add_subview(button)f
@@ -614,6 +617,5 @@ vw.add_subview(sv)
 # vw.present("full_screen")
 # vw.present("panel")
 vw.present(hide_title_bar=True)
-
 
 ```
